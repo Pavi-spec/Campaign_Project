@@ -1,0 +1,283 @@
+<sly data-sly-use.header="com.drive.core.models.Header"
+     data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+
+    <sly data-sly-call="${clientlib.all @ categories='drive.new_header'}"></sly>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- Logo -->
+            <a class="brand-logo"
+               href="${header.logoLink @ extension='html'}">
+                <span class="logo-icon">✦</span>
+                <span>${header.logoText}</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-navigation">
+
+                <a href="/content/drive/us/en.html"
+                   class="nav-link">Home</a>
+
+                <!-- ABOUT -->
+                <div class="nav-item popup-item">
+
+                    <button class="nav-link popup-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="about-popup">
+                        About <span>⌄</span>
+                    </button>
+
+                    <div class="navigation-popup about-popup"
+                         id="about-popup">
+
+                        <div class="popup-visual about-visual">
+
+                            <img data-sly-test="${header.aboutImage}"
+                                 src="${header.aboutImage @ context='uri'}"
+                                 alt="${header.aboutImageAlt}"/>
+
+                            <div class="visual-overlay">
+                                <span>${header.aboutLabel}</span>
+                                <h2>${header.aboutHeading}</h2>
+                                <p>${header.aboutDescription}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="popup-content">
+
+                            <span class="popup-label">
+                                ${header.aboutLabel}
+                            </span>
+
+                            <h2>${header.aboutHeading}</h2>
+
+                            <p>${header.aboutDescription}</p>
+
+                            <div class="popup-links">
+
+                                <a data-sly-list.item="${header.aboutLinks}"
+                                   href="${item.valueMap.link @ extension='html'}">
+                                    <span>
+                                        ${item.valueMap.icon}
+                                        ${item.valueMap.title}
+                                    </span>
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+
+                            <a class="popup-main-link"
+                               href="${header.aboutMainLink @ extension='html'}">
+                                ${header.aboutMainLinkText} →
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SERVICES -->
+                <div class="nav-item popup-item">
+
+                    <button class="nav-link popup-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="services-popup">
+                        Services <span>⌄</span>
+                    </button>
+
+                    <div class="navigation-popup services-popup"
+                         id="services-popup">
+
+                        <div class="popup-visual services-visual">
+
+                            <img data-sly-test="${header.servicesImage}"
+                                 src="${header.servicesImage @ context='uri'}"
+                                 alt="${header.servicesImageAlt}"/>
+
+                            <div class="visual-overlay">
+                                <span>${header.servicesLabel}</span>
+                                <h2>${header.servicesHeading}</h2>
+                                <p>${header.servicesDescription}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="popup-content">
+
+                            <span class="popup-label">
+                                ${header.servicesLabel}
+                            </span>
+
+                            <h2>${header.servicesHeading}</h2>
+
+                            <p>${header.servicesDescription}</p>
+
+                            <div class="popup-links">
+
+                                <a data-sly-list.item="${header.servicesLinks}"
+                                   href="${item.valueMap.link @ extension='html'}">
+                                    <span>
+                                        ${item.valueMap.icon}
+                                        ${item.valueMap.title}
+                                    </span>
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+
+                            <a class="popup-main-link"
+                               href="${header.servicesMainLink @ extension='html'}">
+                                ${header.servicesMainLinkText} →
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RESOURCES -->
+                <div class="nav-item popup-item">
+
+                    <button class="nav-link popup-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="resources-popup">
+                        Resources <span>⌄</span>
+                    </button>
+
+                    <div class="navigation-popup resources-popup"
+                         id="resources-popup">
+
+                        <div class="popup-visual resources-visual">
+
+                            <img data-sly-test="${header.resourcesImage}"
+                                 src="${header.resourcesImage @ context='uri'}"
+                                 alt="${header.resourcesImageAlt}"/>
+
+                            <div class="visual-overlay">
+                                <span>${header.resourcesLabel}</span>
+                                <h2>${header.resourcesHeading}</h2>
+                                <p>${header.resourcesDescription}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="popup-content">
+
+                            <span class="popup-label">
+                                ${header.resourcesLabel}
+                            </span>
+
+                            <h2>${header.resourcesHeading}</h2>
+
+                            <p>${header.resourcesDescription}</p>
+
+                            <div class="popup-links">
+
+                                <a data-sly-list.item="${header.resourcesLinks}"
+                                   href="${item.valueMap.link @ extension='html'}">
+                                    <span>
+                                        ${item.valueMap.icon}
+                                        ${item.valueMap.title}
+                                    </span>
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+
+                            <a class="popup-main-link"
+                               href="${header.resourcesMainLink @ extension='html'}">
+                                ${header.resourcesMainLinkText} →
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="nav-item popup-item">
+
+                    <button class="nav-link popup-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="contact-popup">
+                        Contact <span>⌄</span>
+                    </button>
+
+                    <div class="navigation-popup contact-popup"
+                         id="contact-popup">
+
+                        <div class="popup-visual contact-visual">
+
+                            <img data-sly-test="${header.contactImage}"
+                                 src="${header.contactImage @ context='uri'}"
+                                 alt="${header.contactImageAlt}"/>
+
+                            <div class="visual-overlay">
+                                <span>${header.contactLabel}</span>
+                                <h2>${header.contactHeading}</h2>
+                                <p>${header.contactDescription}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="popup-content">
+
+                            <span class="popup-label">
+                                ${header.contactLabel}
+                            </span>
+
+                            <h2>${header.contactHeading}</h2>
+
+                            <p>${header.contactDescription}</p>
+
+                            <div class="popup-links">
+
+                                <a data-sly-list.item="${header.contactLinks}"
+                                   href="${item.valueMap.link @ extension='html'}">
+                                    <span>
+                                        ${item.valueMap.icon}
+                                        ${item.valueMap.title}
+                                    </span>
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+
+                            <a class="popup-main-link"
+                               href="${header.contactMainLink @ extension='html'}">
+                                ${header.contactMainLinkText} →
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </nav>
+
+            <!-- CTA -->
+            <a class="header-cta"
+               href="${header.ctaLink @ extension='html'}">
+                ${header.ctaText} →
+            </a>
+
+            <!-- Mobile -->
+            <button class="mobile-menu-toggle"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+</sly>
