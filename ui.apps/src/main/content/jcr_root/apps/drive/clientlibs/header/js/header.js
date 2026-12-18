@@ -1,31 +1,42 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const popupItems = document.querySelectorAll(".popup-item");
     const triggers = document.querySelectorAll(".popup-trigger");
 
-    // Open and close navigation popup
+    // Close all dropdown popups
+    function closeAllPopups() {
+
+        popupItems.forEach(function (item) {
+
+            item.classList.remove("popup-open");
+
+            const button = item.querySelector(".popup-trigger");
+
+            if (button) {
+                button.setAttribute("aria-expanded", "false");
+            }
+
+        });
+
+    }
+
+    // Open and close dropdown using arrow button only
     triggers.forEach(function (trigger) {
 
         trigger.addEventListener("click", function (event) {
 
+            event.preventDefault();
             event.stopPropagation();
 
             const currentItem = trigger.closest(".popup-item");
 
+            if (!currentItem) return;
+
             const isOpen = currentItem.classList.contains("popup-open");
 
-            // Close all popup menus
-            popupItems.forEach(function (item) {
+            closeAllPopups();
 
-                item.classList.remove("popup-open");
-
-                const button = item.querySelector(".popup-trigger");
-
-                button.setAttribute("aria-expanded", "false");
-
-            });
-
-            // Open selected popup
             if (!isOpen) {
 
                 currentItem.classList.add("popup-open");
@@ -38,40 +49,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Close popup when clicking outside
+    // Close dropdown when clicking outside header popups
     document.addEventListener("click", function (event) {
 
         if (!event.target.closest(".popup-item")) {
-
-            popupItems.forEach(function (item) {
-
-                item.classList.remove("popup-open");
-
-                const button = item.querySelector(".popup-trigger");
-
-                button.setAttribute("aria-expanded", "false");
-
-            });
-
+            closeAllPopups();
         }
 
     });
 
-    // Escape key
+    // Close dropdown using Escape key
     document.addEventListener("keydown", function (event) {
 
         if (event.key === "Escape") {
-
-            popupItems.forEach(function (item) {
-
-                item.classList.remove("popup-open");
-
-                const button = item.querySelector(".popup-trigger");
-
-                button.setAttribute("aria-expanded", "false");
-
-            });
-
+            closeAllPopups();
         }
 
     });
@@ -86,10 +77,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const isOpen = navigation.classList.toggle("mobile-open");
 
-            mobileToggle.setAttribute("aria-expanded", isOpen);
+            mobileToggle.setAttribute("aria-expanded", String(isOpen));
+
+            if (!isOpen) {
+                closeAllPopups();
+            }
 
         });
 
     }
+
+    // Reset mobile navigation when resizing to desktop
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 900 && navigation) {
+
+            navigation.classList.remove("mobile-open");
+
+            if (mobileToggle) {
+                mobileToggle.setAttribute("aria-expanded", "false");
+            }
+
+            closeAllPopups();
+
+        }
+
+    });
 
 });

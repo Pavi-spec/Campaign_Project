@@ -3,7 +3,6 @@
         xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
         xmlns:jcr="http://www.jcp.org/jcr/1.0"
         xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
-        xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
         jcr:primaryType="nt:unstructured"
         jcr:title="InnovateGo Header Configuration"
         sling:resourceType="cq/gui/components/authoring/dialog"
@@ -21,7 +20,10 @@
 
                 <items jcr:primaryType="nt:unstructured">
 
-                    <!-- GENERAL TAB -->
+
+                    <!-- =================================
+                         GENERAL TAB
+                    ================================== -->
 
                     <general
                             jcr:primaryType="nt:unstructured"
@@ -57,11 +59,32 @@
                                     fieldLabel="CTA Button Link"
                                     name="./ctaLink"
                                     rootPath="/content"/>
+                            <logo
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="cq/gui/components/authoring/dialog/fileupload"
+                                    class="cq-droptarget"
+                                    fieldLabel="Upload Header Logo"
+                                    name="./logoFile"
+                                    fileNameParameter="./logoFileName"
+                                    fileReferenceParameter="./logoFileReference"
+                                    mimeTypes="[image/png,image/jpeg,image/svg+xml,image/webp]"
+                                    title="Upload Logo"
+                                    uploadUrl="${suffix.path}"
+                                    useHTML5="{Boolean}true"/>
+                            <logoAlt
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Logo Alternative Text"
+                                    name="./logoAlt"
+                                    value="Company Logo"/>
 
                         </items>
                     </general>
 
-                    <!-- ABOUT TAB -->
+
+                    <!-- =================================
+                         ABOUT TAB
+                    ================================== -->
 
                     <about
                             jcr:primaryType="nt:unstructured"
@@ -70,63 +93,72 @@
 
                         <items jcr:primaryType="nt:unstructured">
 
-                            <label
+                            <aboutPageLink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="About Page Navigation Link"
+                                    name="./aboutPageLink"
+                                    rootPath="/content"/>
+
+                            <aboutLabel
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Small Label"
                                     name="./aboutLabel"
                                     value="GET TO KNOW US"/>
 
-                            <heading
+                            <aboutHeading
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Popup Heading"
                                     name="./aboutHeading"
                                     value="Discover Our Story"/>
 
-                            <description
+                            <aboutDescription
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                     fieldLabel="Description"
                                     name="./aboutDescription"/>
 
-                            <image
+                            <aboutImage
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
                                     fieldLabel="Popup Image"
                                     name="./aboutImage"
                                     rootPath="/content/dam"/>
 
-                            <imageAlt
+                            <aboutImageAlt
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Image Alt Text"
                                     name="./aboutImageAlt"/>
 
-                            <mainLinkText
+                            <aboutMainLinkText
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Main Link Text"
                                     name="./aboutMainLinkText"
                                     value="Discover About Us"/>
 
-                            <mainLink
+                            <aboutMainLink
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
-                                    fieldLabel="Main Link"
+                                    fieldLabel="Main Link Destination"
                                     name="./aboutMainLink"
                                     rootPath="/content"/>
 
-                            <links
+                            <!-- ABOUT COMPOSITE MULTIFIELD -->
+
+                            <aboutLinks
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="About Navigation Links"
-                                    name="./aboutLinks">
+                                    fieldLabel="About Navigation Links">
 
                                 <field
                                         jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                        name="./aboutLinks">
 
                                     <items jcr:primaryType="nt:unstructured">
 
@@ -146,18 +178,21 @@
                                         <icon
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
-                                                fieldLabel="Icon (optional)"
+                                                fieldLabel="Icon"
                                                 name="./icon"
                                                 value="✦"/>
 
                                     </items>
                                 </field>
-                            </links>
+                            </aboutLinks>
 
                         </items>
                     </about>
 
-                    <!-- SERVICES TAB -->
+
+                    <!-- =================================
+                         SERVICES TAB
+                    ================================== -->
 
                     <services
                             jcr:primaryType="nt:unstructured"
@@ -166,63 +201,72 @@
 
                         <items jcr:primaryType="nt:unstructured">
 
-                            <label
+                            <servicesPageLink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Services Page Navigation Link"
+                                    name="./servicesPageLink"
+                                    rootPath="/content"/>
+
+                            <servicesLabel
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Small Label"
                                     name="./servicesLabel"
                                     value="OUR EXPERTISE"/>
 
-                            <heading
+                            <servicesHeading
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Popup Heading"
                                     name="./servicesHeading"
                                     value="Explore Our Services"/>
 
-                            <description
+                            <servicesDescription
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                     fieldLabel="Description"
                                     name="./servicesDescription"/>
 
-                            <image
+                            <servicesImage
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
                                     fieldLabel="Popup Image"
                                     name="./servicesImage"
                                     rootPath="/content/dam"/>
 
-                            <imageAlt
+                            <servicesImageAlt
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Image Alt Text"
                                     name="./servicesImageAlt"/>
 
-                            <mainLinkText
+                            <servicesMainLinkText
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Main Link Text"
                                     name="./servicesMainLinkText"
                                     value="View All Services"/>
 
-                            <mainLink
+                            <servicesMainLink
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
-                                    fieldLabel="Main Link"
+                                    fieldLabel="Main Link Destination"
                                     name="./servicesMainLink"
                                     rootPath="/content"/>
 
-                            <links
+                            <!-- SERVICES COMPOSITE MULTIFIELD -->
+
+                            <servicesLinks
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="Services Navigation Links"
-                                    name="./servicesLinks">
+                                    fieldLabel="Services Navigation Links">
 
                                 <field
                                         jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                        name="./servicesLinks">
 
                                     <items jcr:primaryType="nt:unstructured">
 
@@ -248,12 +292,15 @@
 
                                     </items>
                                 </field>
-                            </links>
+                            </servicesLinks>
 
                         </items>
                     </services>
 
-                    <!-- RESOURCES TAB -->
+
+                    <!-- =================================
+                         RESOURCES TAB
+                    ================================== -->
 
                     <resources
                             jcr:primaryType="nt:unstructured"
@@ -262,63 +309,72 @@
 
                         <items jcr:primaryType="nt:unstructured">
 
-                            <label
+                            <resourcesPageLink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Resources Page Navigation Link"
+                                    name="./resourcesPageLink"
+                                    rootPath="/content"/>
+
+                            <resourcesLabel
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Small Label"
                                     name="./resourcesLabel"
                                     value="EXPLORE AND LEARN"/>
 
-                            <heading
+                            <resourcesHeading
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Popup Heading"
                                     name="./resourcesHeading"
                                     value="Learning Resources"/>
 
-                            <description
+                            <resourcesDescription
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                     fieldLabel="Description"
                                     name="./resourcesDescription"/>
 
-                            <image
+                            <resourcesImage
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
                                     fieldLabel="Popup Image"
                                     name="./resourcesImage"
                                     rootPath="/content/dam"/>
 
-                            <imageAlt
+                            <resourcesImageAlt
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Image Alt Text"
                                     name="./resourcesImageAlt"/>
 
-                            <mainLinkText
+                            <resourcesMainLinkText
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Main Link Text"
                                     name="./resourcesMainLinkText"
                                     value="Explore Resources"/>
 
-                            <mainLink
+                            <resourcesMainLink
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
-                                    fieldLabel="Main Link"
+                                    fieldLabel="Main Link Destination"
                                     name="./resourcesMainLink"
                                     rootPath="/content"/>
 
-                            <links
+                            <!-- RESOURCES COMPOSITE MULTIFIELD -->
+
+                            <resourcesLinks
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="Resources Navigation Links"
-                                    name="./resourcesLinks">
+                                    fieldLabel="Resources Navigation Links">
 
                                 <field
                                         jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                        name="./resourcesLinks">
 
                                     <items jcr:primaryType="nt:unstructured">
 
@@ -344,12 +400,15 @@
 
                                     </items>
                                 </field>
-                            </links>
+                            </resourcesLinks>
 
                         </items>
                     </resources>
 
-                    <!-- CONTACT TAB -->
+
+                    <!-- =================================
+                         CONTACT TAB
+                    ================================== -->
 
                     <contact
                             jcr:primaryType="nt:unstructured"
@@ -358,63 +417,72 @@
 
                         <items jcr:primaryType="nt:unstructured">
 
-                            <label
+                            <contactPageLink
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                    fieldLabel="Contact Page Navigation Link"
+                                    name="./contactPageLink"
+                                    rootPath="/content"/>
+
+                            <contactLabel
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Small Label"
                                     name="./contactLabel"
                                     value="CONNECT WITH US"/>
 
-                            <heading
+                            <contactHeading
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Popup Heading"
                                     name="./contactHeading"
                                     value="Let's Talk"/>
 
-                            <description
+                            <contactDescription
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                     fieldLabel="Description"
                                     name="./contactDescription"/>
 
-                            <image
+                            <contactImage
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
                                     fieldLabel="Popup Image"
                                     name="./contactImage"
                                     rootPath="/content/dam"/>
 
-                            <imageAlt
+                            <contactImageAlt
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Image Alt Text"
                                     name="./contactImageAlt"/>
 
-                            <mainLinkText
+                            <contactMainLinkText
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                     fieldLabel="Main Link Text"
                                     name="./contactMainLinkText"
                                     value="Contact Our Team"/>
 
-                            <mainLink
+                            <contactMainLink
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
-                                    fieldLabel="Main Link"
+                                    fieldLabel="Main Link Destination"
                                     name="./contactMainLink"
                                     rootPath="/content"/>
 
-                            <links
+                            <!-- CONTACT COMPOSITE MULTIFIELD -->
+
+                            <contactLinks
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
                                     composite="{Boolean}true"
-                                    fieldLabel="Contact Navigation Links"
-                                    name="./contactLinks">
+                                    fieldLabel="Contact Navigation Links">
 
                                 <field
                                         jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                        name="./contactLinks">
 
                                     <items jcr:primaryType="nt:unstructured">
 
@@ -440,13 +508,15 @@
 
                                     </items>
                                 </field>
-                            </links>
+                            </contactLinks>
 
                         </items>
                     </contact>
 
                 </items>
             </tabs>
+
         </items>
     </content>
+
 </jcr:root>

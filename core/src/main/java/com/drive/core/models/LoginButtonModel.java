@@ -43,7 +43,7 @@ public class LoginButtonModel {
         return openInNewTab != null ? openInNewTab : "false";
     }
 
-    // ACDL component registration
+
     public ComponentData getData() {
 
         if (resource == null ||
@@ -60,3 +60,4 @@ public class LoginButtonModel {
                 .build();
     }
 }
+

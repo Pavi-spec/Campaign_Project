@@ -1,6 +1,6 @@
 
 /* =========================================
-   1. GLOBAL HEADER STYLES
+   1. GLOBAL HEADER
 ========================================= */
 
 .site-header {
@@ -19,74 +19,104 @@
     box-sizing: border-box;
 }
 
+/* =========================================
+   2. HEADER CONTAINER
+========================================= */
+
 .header-container {
     width: 100%;
-    max-width: 1400px;
-    min-height: 82px;
+    max-width: 1600px;
+    min-height: 105px;
     margin: 0 auto;
-    padding: 0 35px;
+    padding: 10px 45px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 35px;
 }
 
 /* =========================================
-   2. BRAND LOGO
+   3. BRAND LOGO
 ========================================= */
 
 .brand-logo {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-
-    color: #17365a;
-    font-size: 25px;
-    font-weight: 800;
+    justify-content: center;
     text-decoration: none;
-    white-space: nowrap;
+    flex-shrink: 0;
+    color: #17365a;
 }
 
 .brand-logo:hover {
+    text-decoration: none;
     color: #087fe5;
 }
 
-.logo-icon {
-    color: #087fe5;
-    font-size: 27px;
+.logo-circle {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.logo-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 }
 
 /* =========================================
-   3. MAIN NAVIGATION
+   4. MAIN NAVIGATION
 ========================================= */
 
 .main-navigation {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 22px;
+    flex: 1;
 }
 
 .nav-item {
     position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-entry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
 }
 
 .nav-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
 
-    padding: 12px 15px;
+    padding: 12px 8px;
 
     background: transparent;
     border: none;
     border-radius: 8px;
 
-    color: #34465b;
+    color: #18334e;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
 
     text-decoration: none;
@@ -107,26 +137,62 @@
     outline-offset: 3px;
 }
 
-/* Active navigation */
+/* Page navigation links */
 
-.popup-item.popup-open > .popup-trigger {
-    color: #087fe5;
-    background: #eff6ff;
-}
-
-/* Dropdown arrow */
-
-.popup-trigger span {
-    display: inline-block;
-    transition: transform 0.25s ease;
-}
-
-.popup-item.popup-open .popup-trigger span {
-    transform: rotate(180deg);
+.nav-page-link {
+    text-decoration: none;
 }
 
 /* =========================================
-   4. HEADER CTA BUTTON
+   5. DROPDOWN ARROW
+========================================= */
+
+.popup-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    min-width: 30px;
+    height: 38px;
+
+    padding: 5px;
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    cursor: pointer;
+}
+
+.popup-trigger:hover {
+    background: #eff6ff;
+}
+
+.dropdown-arrow {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+
+    border-right: 1.5px solid #102b3a;
+    border-bottom: 1.5px solid #102b3a;
+
+    transform: rotate(45deg);
+    margin-top: -4px;
+
+    transition: transform 0.25s ease;
+}
+
+.popup-item.popup-open .dropdown-arrow {
+    transform: rotate(225deg);
+    margin-top: 4px;
+}
+
+.popup-item.popup-open .popup-trigger {
+    background: #eff6ff;
+}
+
+/* =========================================
+   6. HEADER CTA
 ========================================= */
 
 .header-cta {
@@ -135,18 +201,19 @@
     justify-content: center;
     gap: 8px;
 
-    padding: 13px 22px;
+    padding: 17px 28px;
 
     background: #087fe5;
     color: #ffffff;
 
-    border-radius: 9px;
+    border-radius: 11px;
 
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 
+    flex-shrink: 0;
     transition: all 0.25s ease;
 }
 
@@ -154,12 +221,13 @@
     background: #075db0;
     color: #ffffff;
     text-decoration: none;
+
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(8, 127, 229, 0.2);
 }
 
 /* =========================================
-   5. MOBILE MENU BUTTON
+   7. MOBILE MENU BUTTON
 ========================================= */
 
 .mobile-menu-toggle {
@@ -178,7 +246,7 @@
 }
 
 /* =========================================
-   6. MAIN MEGA MENU POPUP
+   8. MEGA MENU POPUP
 ========================================= */
 
 .navigation-popup {
@@ -208,14 +276,13 @@
     visibility: hidden;
     pointer-events: none;
 
-    transition: opacity 0.3s ease,
-                transform 0.3s ease,
-                visibility 0.3s ease;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
 
     z-index: 1001;
 }
-
-/* Small popup arrow */
 
 .navigation-popup::before {
     content: "";
@@ -233,8 +300,6 @@
     transform: translateX(-50%) rotate(45deg);
 }
 
-/* Open popup */
-
 .popup-item.popup-open .navigation-popup {
     opacity: 1;
     visibility: visible;
@@ -244,7 +309,7 @@
 }
 
 /* =========================================
-   7. POPUP IMAGE SECTION
+   9. POPUP IMAGE SECTION
 ========================================= */
 
 .popup-visual {
@@ -274,8 +339,6 @@
 .popup-visual:hover img {
     transform: scale(1.06);
 }
-
-/* Image overlay */
 
 .visual-overlay {
     position: absolute;
@@ -307,23 +370,19 @@
 .visual-overlay h2 {
     font-size: 27px;
     line-height: 1.25;
-
     margin: 12px 0;
-
     color: #ffffff;
 }
 
 .visual-overlay p {
     font-size: 14px;
     line-height: 1.6;
-
     margin: 0;
-
     color: #ffffff;
 }
 
 /* =========================================
-   8. DIFFERENT MENU IMAGE THEMES
+   10. IMAGE THEMES
 ========================================= */
 
 .about-visual {
@@ -343,7 +402,7 @@
 }
 
 /* =========================================
-   9. POPUP CONTENT SECTION
+   11. POPUP CONTENT
 ========================================= */
 
 .popup-content {
@@ -378,7 +437,7 @@
 }
 
 /* =========================================
-   10. POPUP NAVIGATION LINK CARDS
+   12. MULTIFIELD NAVIGATION LINKS
 ========================================= */
 
 .popup-links {
@@ -420,7 +479,7 @@
 }
 
 /* =========================================
-   11. POPUP MAIN LINK BUTTON
+   13. POPUP MAIN LINK
 ========================================= */
 
 .popup-main-link {
@@ -452,20 +511,22 @@
 }
 
 /* =========================================
-   12. RESPONSIVE TABLET AND MOBILE
+   14. TABLET AND MOBILE
 ========================================= */
 
 @media (max-width: 900px) {
 
     .header-container {
-        min-height: 75px;
-        padding: 15px 20px;
+        min-height: 85px;
+        padding: 10px 20px;
         flex-wrap: wrap;
         gap: 12px;
     }
 
-    .brand-logo {
-        font-size: 22px;
+    .logo-circle {
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
     }
 
     .mobile-menu-toggle {
@@ -477,6 +538,7 @@
         display: none;
 
         width: 100%;
+        flex: 0 0 100%;
 
         flex-direction: column;
         align-items: stretch;
@@ -491,19 +553,36 @@
 
     .nav-item {
         width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .nav-link {
+    .nav-entry {
         width: 100%;
         justify-content: space-between;
     }
 
-    .header-cta {
-        margin-left: auto;
-        padding: 11px 15px;
+    .nav-link {
+        font-size: 16px;
     }
 
-    /* Mobile popup */
+    .nav-page-link {
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .popup-trigger {
+        width: 45px;
+        min-width: 45px;
+        flex: 0 0 45px;
+    }
+
+    .header-cta {
+        margin-left: auto;
+        padding: 12px 17px;
+        font-size: 14px;
+    }
 
     .navigation-popup {
         position: static;
@@ -513,6 +592,7 @@
 
         display: none;
 
+        flex-basis: 100%;
         grid-template-columns: 1fr;
         gap: 15px;
 
@@ -523,10 +603,6 @@
 
         border-radius: 14px;
         box-shadow: none;
-
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
     }
 
     .navigation-popup::before {
@@ -535,6 +611,9 @@
 
     .popup-item.popup-open .navigation-popup {
         display: grid;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
         transform: none;
     }
 
@@ -550,21 +629,22 @@
     .popup-content h2 {
         font-size: 22px;
     }
-
 }
 
 /* =========================================
-   13. SMALL MOBILE SCREENS
+   15. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 480px) {
 
     .header-container {
-        padding: 12px 15px;
+        padding: 10px 15px;
     }
 
-    .brand-logo {
-        font-size: 20px;
+    .logo-circle {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
     }
 
     .header-cta {
@@ -597,5 +677,4 @@
     .popup-content h2 {
         font-size: 20px;
     }
-
 }
